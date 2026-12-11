@@ -159,19 +159,11 @@ export default async function ProjectPage({
                             </ul>
                         </Panel>
 
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <Panel id="introduction" title="introduction" accent={accent}>
-                                <p className="whitespace-pre-line text-sm leading-relaxed text-muted">
-                                    {project.introduction}
-                                </p>
-                            </Panel>
-
-                            <Panel id="description" title="description" accent={accent}>
-                                <p className="whitespace-pre-line text-sm leading-relaxed text-muted">
-                                    {project.description}
-                                </p>
-                            </Panel>
-                        </div>
+                        <Panel id="description" title="description" accent={accent}>
+                            <p className="whitespace-pre-line text-sm leading-relaxed text-muted">
+                                {project.description}
+                            </p>
+                        </Panel>
                     </div>
 
                     <aside className="flex flex-col gap-4">
