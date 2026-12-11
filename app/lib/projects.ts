@@ -1,6 +1,14 @@
 import fs from 'fs'
 import path from 'path'
 
+export const AI_USAGE_LEVELS = ["none", "read", "write", "all vibes"] as const
+
+export type AiUsage = (typeof AI_USAGE_LEVELS)[number]
+
+export function isAiUsage(value: unknown): value is AiUsage {
+    return typeof value === "string" && (AI_USAGE_LEVELS as readonly string[]).includes(value)
+}
+
 export type ProjectData = {
     slug: string
     title: string
@@ -13,6 +21,7 @@ export type ProjectData = {
     description: string
     technologies: string[]
     images: string[]
+    ai_usage?: AiUsage
 }
 
 const projects_dir = path.join(process.cwd(), 'data/projects')

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { getProject, getProjects } from "@/lib/projects"
+import { getProject, getProjects, isAiUsage, type AiUsage } from "@/lib/projects"
 import { getAccent, type Accent } from "@/lib/colors"
 
 export async function generateStaticParams() {
@@ -63,6 +63,13 @@ function Key({ children }: { children: ReactNode }) {
     )
 }
 
+const aiUsageStyles: Record<AiUsage, string> = {
+    none: "border-white/15 bg-white/5 text-muted",
+    read: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
+    write: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+    "all vibes": "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-300",
+}
+
 export default async function ProjectPage({
     params,
 } : {
@@ -78,6 +85,7 @@ export default async function ProjectPage({
     const accent = getAccent(project.slug)
     const tags = project.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
     const repo = project.git.replace(/^https?:\/\//, "")
+    const aiUsage = isAiUsage(project.ai_usage) ? project.ai_usage : undefined
 
     return (
         <main className="min-h-screen bg-background px-4 py-6 font-mono text-foreground sm:px-6 lg:px-8">
@@ -178,6 +186,12 @@ export default async function ProjectPage({
                                             </li>
                                         ))}
                                     </ul>
+                                </SpecRow>
+                                <SpecRow label="ai usage">
+                                    <span className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[10px] uppercase tracking-wider ${aiUsage ? aiUsageStyles[aiUsage] : "border-white/15 bg-white/5 text-muted"}`}>
+                                        <span className="h-1 w-1 bg-current" aria-hidden />
+                                        {aiUsage ?? "not specified"}
+                                    </span>
                                 </SpecRow>
                                 <SpecRow label="source">
                                     <a
