@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { getProject, getProjects, isAiUsage, type AiUsage } from "@/lib/projects"
 import { getAccent, type Accent } from "@/lib/colors"
+import { LightboxImage } from "@/ui/LightboxImage"
 
 export async function generateStaticParams() {
     const projects = await getProjects();
@@ -86,6 +86,7 @@ export default async function ProjectPage({
     const tags = project.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
     const repo = project.git.replace(/^https?:\/\//, "")
     const aiUsage = isAiUsage(project.ai_usage) ? project.ai_usage : undefined
+    const images = [project.preview_image, ...project.images]
 
     return (
         <main className="min-h-screen bg-background px-4 py-6 font-mono text-foreground sm:px-6 lg:px-8">
@@ -127,13 +128,15 @@ export default async function ProjectPage({
                         bodyClassName="p-3"
                     >
                         <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-black/40">
-                            <Image
+                            <LightboxImage
                                 src={project.preview_image}
                                 alt={`${project.title} preview`}
-                                fill
-                                preload
+                                images={images}
+                                index={0}
+                                projectTitle={project.title}
+                                accent={accent}
                                 sizes="(max-width: 1024px) 100vw, 40vw"
-                                className="object-cover"
+                                preload
                             />
                         </div>
                     </Panel>
@@ -209,14 +212,16 @@ export default async function ProjectPage({
                     {project.images.length > 0 ? (
                         <div className="grid gap-3 sm:grid-cols-2">
                             {project.images.map((image, index) => (
-                                <figure key={image} className="flex flex-col gap-2">
+                                <figure key={`${image}-${index}`} className="flex flex-col gap-2">
                                     <div className="relative aspect-video w-full overflow-hidden border border-white/10 bg-black/40">
-                                        <Image
+                                        <LightboxImage
                                             src={image}
                                             alt={`${project.title} capture ${index + 1}`}
-                                            fill
+                                            images={images}
+                                            index={index + 1}
+                                            projectTitle={project.title}
+                                            accent={accent}
                                             sizes="(max-width: 640px) 100vw, 50vw"
-                                            className="object-cover"
                                         />
                                     </div>
                                     <figcaption className="flex items-center justify-between gap-2 text-[10px] text-muted">
