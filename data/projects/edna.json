@@ -1,7 +1,7 @@
 {
-    "slug": "raytracing",
-    "title": "Vulkan Raytracing Engine",
-    "short_description": "This is Vulkan-based rendering engine that renders images fully with GPU-accelerated raytracing. It is based on the pbrt-renderer and implements a microfacet-BRDF, several variance reduction techniques and basic editor funtionality.",
+    "slug": "edna",
+    "title": "Edna Engine",
+    "short_description": "This is Vulkan-based rendering engine that renders images fully with GPU-accelerated raytracing. It is based on the pbrt-renderer and implements a microfacet-BRDF, several variance reduction techniques and basic editor funtionality. If was used to write my masters thesis with the topic 'Multi-level Monte Carlo for Rendering Participating Media'.",
     "preview_image": "/raytracing/preview.png",
     "git": "https://github.com/arabbitplays/Vulkan-Raytracing",
     "tags": "C++, Vulkan, Rendering",
