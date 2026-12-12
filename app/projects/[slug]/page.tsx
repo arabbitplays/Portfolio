@@ -1,8 +1,11 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { getProject, getProjects, isAiUsage, type AiUsage } from "@/lib/projects"
-import { getAccent, type Accent } from "@/lib/colors"
+import { getProject, getProjects } from "@/lib/projects"
+import { getAccent } from "@/lib/colors"
+import { AiUsageBadge } from "@/ui/AiUsageBadge"
 import { LightboxImage } from "@/ui/LightboxImage"
+import { TuiKey } from "@/ui/TuiKey"
+import { TuiPanel } from "@/ui/TuiPanel"
 
 export async function generateStaticParams() {
     const projects = await getProjects();
@@ -19,33 +22,6 @@ function fileName(path: string) {
     return path.split("/").filter(Boolean).pop() ?? path
 }
 
-type PanelProps = {
-    id: string
-    title: string
-    meta?: string
-    accent: Accent
-    children: ReactNode
-    bodyClassName?: string
-}
-
-function Panel({ id, title, meta, accent, children, bodyClassName = "p-4 sm:p-5" }: PanelProps) {
-    return (
-        <section
-            aria-labelledby={`${id}-title`}
-            className={`relative border bg-black/20 ${accent.border}`}
-        >
-            <h2
-                id={`${id}-title`}
-                className="absolute -top-1.5 left-3 flex items-center gap-2 bg-background px-2 text-[10px] leading-none"
-            >
-                <span className={`uppercase tracking-[0.25em] ${accent.text}`}>{title}</span>
-                {meta ? <span className="tracking-wide text-white/30">{meta}</span> : null}
-            </h2>
-            <div className={bodyClassName}>{children}</div>
-        </section>
-    )
-}
-
 function SpecRow({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 border-b border-white/5 py-2 text-xs first:pt-0 last:border-b-0 last:pb-0">
@@ -53,21 +29,6 @@ function SpecRow({ label, children }: { label: string; children: ReactNode }) {
             <dd className="min-w-0 text-foreground">{children}</dd>
         </div>
     )
-}
-
-function Key({ children }: { children: ReactNode }) {
-    return (
-        <kbd className="inline-flex h-5 min-w-5 items-center justify-center border border-white/15 bg-white/5 px-1 font-mono text-[10px] text-foreground">
-            {children}
-        </kbd>
-    )
-}
-
-const aiUsageStyles: Record<AiUsage, string> = {
-    none: "border-white/15 bg-white/5 text-muted",
-    read: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
-    write: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-    "all vibes": "border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-300",
 }
 
 export default async function ProjectPage({
@@ -85,14 +46,13 @@ export default async function ProjectPage({
     const accent = getAccent(project.slug)
     const tags = project.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
     const repo = project.git.replace(/^https?:\/\//, "")
-    const aiUsage = isAiUsage(project.ai_usage) ? project.ai_usage : undefined
     const images = [project.preview_image, ...project.images]
 
     return (
         <main className="min-h-screen bg-background px-4 py-6 font-mono text-foreground sm:px-6 lg:px-8">
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-                    <Panel
+                    <TuiPanel
                         id="overview"
                         title="overview"
                         meta={`~/projects/${project.slug}`}
@@ -118,9 +78,9 @@ export default async function ProjectPage({
                                 </span>
                             ))}
                         </div>
-                    </Panel>
+                    </TuiPanel>
 
-                    <Panel
+                    <TuiPanel
                         id="preview"
                         title="preview"
                         meta={fileName(project.preview_image)}
@@ -139,12 +99,12 @@ export default async function ProjectPage({
                                 preload
                             />
                         </div>
-                    </Panel>
+                    </TuiPanel>
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
                     <div className="flex flex-col gap-4">
-                        <Panel
+                        <TuiPanel
                             id="tldr"
                             title="tldr"
                             meta={`${count(project.tldr.length)} entries`}
@@ -160,17 +120,17 @@ export default async function ProjectPage({
                                     </li>
                                 ))}
                             </ul>
-                        </Panel>
+                        </TuiPanel>
 
-                        <Panel id="description" title="description" accent={accent}>
+                        <TuiPanel id="description" title="description" accent={accent}>
                             <p className="whitespace-pre-line text-sm leading-relaxed text-muted">
                                 {project.description}
                             </p>
-                        </Panel>
+                        </TuiPanel>
                     </div>
 
                     <aside className="flex flex-col gap-4">
-                        <Panel id="spec" title="spec" accent={accent}>
+                        <TuiPanel id="spec" title="spec" accent={accent}>
                             <dl className="flex flex-col">
                                 <SpecRow label="stack">
                                     <ul className="flex flex-col gap-1">
@@ -183,10 +143,7 @@ export default async function ProjectPage({
                                     </ul>
                                 </SpecRow>
                                 <SpecRow label="ai usage">
-                                    <span className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[10px] uppercase tracking-wider ${aiUsage ? aiUsageStyles[aiUsage] : "border-white/15 bg-white/5 text-muted"}`}>
-                                        <span className="h-1 w-1 bg-current" aria-hidden />
-                                        {aiUsage ?? "not specified"}
-                                    </span>
+                                    <AiUsageBadge value={project.ai_usage} />
                                 </SpecRow>
                                 <SpecRow label="source">
                                     <a
@@ -199,11 +156,11 @@ export default async function ProjectPage({
                                     </a>
                                 </SpecRow>
                             </dl>
-                        </Panel>
+                        </TuiPanel>
                     </aside>
                 </div>
 
-                <Panel
+                <TuiPanel
                     id="gallery"
                     title="gallery"
                     meta={`${count(project.images.length)} captures`}
@@ -237,12 +194,12 @@ export default async function ProjectPage({
                             <span>no additional captures</span>
                         </div>
                     )}
-                </Panel>
+                </TuiPanel>
 
                 <footer className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-black/30 px-3 py-2 text-[11px] text-muted">
                     <div className="flex flex-wrap items-center gap-4">
                         <Link href="/projects" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
-                            <Key>←</Key>
+                            <TuiKey>←</TuiKey>
                             <span>all projects</span>
                         </Link>
                         <a
@@ -251,7 +208,7 @@ export default async function ProjectPage({
                             rel="noreferrer"
                             className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
                         >
-                            <Key>↗</Key>
+                            <TuiKey>↗</TuiKey>
                             <span>repository</span>
                         </a>
                     </div>
