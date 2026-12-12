@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { getAccent } from "@/lib/colors"
+import { getAccentAt } from "@/lib/colors"
 import { getProjects } from "@/lib/projects"
 import { ProjectPreview } from "@/ui/ProjectPreview"
 import { TuiKey } from "@/ui/TuiKey"
@@ -11,7 +11,7 @@ function count(value: number) {
 
 export default async function Page() {
     const projects = await getProjects()
-    const accent = getAccent("projects")
+    const accent = getAccentAt(0)
 
     return (
         <main className="min-h-screen bg-background px-4 py-6 font-mono text-foreground sm:px-6 lg:px-8">
@@ -34,9 +34,9 @@ export default async function Page() {
                 </TuiPanel>
 
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {projects.map((project) => (
+                    {projects.map((project, index) => (
                         <li key={project.slug} className="h-full">
-                            <ProjectPreview project={project} />
+                            <ProjectPreview project={project} accent={getAccentAt(index)} />
                         </li>
                     ))}
                 </ul>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { getProject, getProjects } from "@/lib/projects"
-import { getAccent } from "@/lib/colors"
+import { getAccentAt } from "@/lib/colors"
 import { AiUsageBadge } from "@/ui/AiUsageBadge"
 import { LightboxImage } from "@/ui/LightboxImage"
 import { TuiKey } from "@/ui/TuiKey"
@@ -43,7 +43,9 @@ export default async function ProjectPage({
         return <div> Project not found! </div>
     }
 
-    const accent = getAccent(project.slug)
+    const projects = await getProjects()
+    const projectIndex = projects.findIndex((item) => item.slug === project.slug)
+    const accent = getAccentAt(Math.max(projectIndex, 0))
     const tags = project.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
     const repo = project.git.replace(/^https?:\/\//, "")
     const images = [project.preview_image, ...project.images]

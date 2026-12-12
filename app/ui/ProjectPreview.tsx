@@ -1,16 +1,16 @@
 import Link from "next/link"
 import Image from "next/image"
 import type { ProjectData } from "@/lib/projects"
-import { getAccent } from "@/lib/colors"
+import type { Accent } from "@/lib/colors"
 import { TuiKey } from "./TuiKey"
 import { TuiPanel } from "./TuiPanel"
 
 type PreviewProps = {
     project: ProjectData
+    accent: Accent
 }
 
-export function ProjectPreview({ project }: PreviewProps) {
-    const accent = getAccent(project.slug)
+export function ProjectPreview({ project, accent }: PreviewProps) {
     const tags = project.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
     const href = `/projects/${project.slug}`
 
