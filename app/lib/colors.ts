@@ -55,3 +55,19 @@ export function getAccentAt(index: number, offset = 0): Accent {
     const normalized = (((index + offset) % accents.length) + accents.length) % accents.length;
     return accents[normalized];
 }
+
+export const greenAccent: Accent = {
+  border: "border-green-500/35",
+  text: "text-green-400",
+  textMuted: "text-green-400/70",
+  background: "bg-green-500/10",
+  marker: "bg-green-400",
+};
+
+export const redAccent: Accent = {
+  border: "border-red-500/35",
+  text: "text-red-400",
+  textMuted: "text-red-400/70",
+  background: "bg-red-500/10",
+  marker: "bg-red-400",
+};

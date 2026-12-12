@@ -1,8 +1,9 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { getAccentAt, type Accent } from "@/lib/colors"
+import { getAccentAt, greenAccent, redAccent, type Accent } from "@/lib/colors"
 import { getProjects } from "@/lib/projects"
+import { getResumeEntries } from "@/lib/resume"
 import { TuiKey } from "@/ui/TuiKey"
 import { TuiPanel } from "@/ui/TuiPanel"
 
@@ -42,6 +43,7 @@ function EntryLink({ href, id, title, meta, accent, children, action }: EntryLin
 
 export default async function Home() {
     const projects = await getProjects()
+    const resumeEntries = await getResumeEntries()
     const accent = getAccentAt(0)
 
     return (
@@ -92,22 +94,21 @@ export default async function Home() {
                         id="entry-projects"
                         title="projects"
                         meta={`${count(projects.length)} entries`}
-                        accent={accent}
+                        accent={greenAccent}
                         action="browse projects"
                     >
-                        Work experience, pet project, scientific work and more...
+                        Pet project, scientific work, and more...
                     </EntryLink>
 
                     <EntryLink
                         href="/resume"
                         id="entry-resume"
                         title="resume"
-                        meta="in progress"
-                        accent={accent}
+                        meta={`${count(resumeEntries.length)} entries`}
+                        accent={redAccent}
                         action="open resume"
                     >
-                        Experience, education and skills. This page is still being written and
-                        will be filled in next.
+                        Experience, education and selected roles, chronological.
                     </EntryLink>
                 </div>
 

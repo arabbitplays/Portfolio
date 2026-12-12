@@ -1,0 +1,65 @@
+[
+    {
+        "period": "February 2026 - October 2026",
+        "title": "Software Developer - CAS Software AG",
+        "place": "Karlsruhe",
+        "points": [
+            "C# Dotnet Webservice and Java Service Backends for a CRM system.",
+            "Developed nodes for a n8n-like workflow service.",
+            "Designing and developting an agent harness for integrating LLMs with the CRM system."
+        ]
+    },
+    {
+        "period": "November 2023 - October 2026",
+        "title": "Equal Opportunities and Student Groups Office - AStA KIT",
+        "place": "Karlsruhe",
+        "points": [
+            "Advise students on unequal treatment and discrimination.",
+            "Cooperate with the DRK to organize regular blood donations for the students.",
+            "Advising and supporting of different student groups."
+        ]
+    },
+    {
+        "period": "October 2024 - December 2025",
+        "title": "Graphics Programmer - Karlsruher Institut für Technologie (KIT)",
+        "place": "Karlsruhe",
+        "points": [
+            "Developed the Merian Framework based on the Vulkan API in C++."
+        ]
+    },
+    {
+        "period": "May 2023 - November 2024",
+        "title": "Software Developer - Fraunhofer IOSB",
+        "place": "Karlsruhe",
+        "points": [
+            "Developed the Fa³st Service in Java, Spring Boot and MongoDB.",
+            "Modelled production lines as part of the ProVis.APS project."
+        ]
+    },
+    {
+        "period": "October 2022 - October 2026",
+        "title": "M.Sc. Computer Science - Karlsruher Institut für Technologie (KIT)",
+        "place": "Karlsruhe",
+        "points": [
+            "Master's final grade: 1.3.",
+            "Thesis Topic: 'Multi-Level Monte Carlo for Participating Media', grade 1.0."
+        ]
+    },
+    {
+        "period": "June 2022 - December 2022",
+        "title": "Freelance Unity Developer - IKOUYO, Rostock",
+        "place": "Rostock",
+        "points": [
+            "Programmed the game Gaze into Fate for Steam and the Play Store in C#.",
+            "Worked with a team of artists and game designers."
+        ]
+    },
+    {
+        "period": "2013 - 2022",
+        "title": "Abitur - Richard von Weizsäcker Gymnasium, Baiersbronn",
+        "place": "Baiersbronn",
+        "points": [
+            "Final grade: 1.0."
+        ]
+    }
+]
