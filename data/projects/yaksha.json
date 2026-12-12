@@ -1,0 +1,23 @@
+{
+    "slug": "yaksha",
+    "title": "Yaksha",
+    "short_description": "A C++ desktop management daemon for a Hyprland-based Linux setup, exposing workspace control, theme switching and sync commands over a Unix socket.",
+    "preview_image": "/yaksha/preview.png",
+    "git": "https://github.com/arabbitplays/Yaksha",
+    "tags": "C++, Linux, TUI",
+    "ai_usage": "read",
+    "tldr": [
+        "Socket-controlled desktop daemon",
+        "Hyprland workspace and window control",
+        "Theme, dotfile and repository syncing",
+        "Kitty-based TUI dashboard on startup"
+    ],
+    "description": "Yaksha is a small C++ daemon for managing a Hyprland-based Linux desktop. It listens on a Unix socket, parses text commands and exposes workspace, theming and sync operations to clients such as Yaksh-CLI and custom Hyprland keybindings.\n\nThe daemon initializes workspaces for connected monitors, switches virtual workspaces, moves the active window between workspaces and tracks monitor add/remove events through the Hyprland event socket. Theme commands update Hyprland, Kitty, Waybar, the swww wallpaper and Neovim configuration.\n\nIt also syncs configured Git repositories and dotfiles, and can launch a Kitty-based TUI dashboard on startup using a custom terminal rendering library. The projectuses only the C++ standard library, and shares its custom build logging and terminal rendering code as separate subprojects.\n\nNote: Yaksha is tailored to a specific desktop setup and file layout, so it is not intended as a general-purpose tool.",
+    "technologies": [
+        "C++",
+        "Meson",
+        "NixOS",
+        "Hyprland"
+    ],
+    "images": []
+}

@@ -1,0 +1,23 @@
+{
+    "slug": "go-blockchain",
+    "title": "Go Blockchain",
+    "short_description": "A UTXO-based blockchain and cryptocurrency prototype in Go, with ECDSA wallets, proof-of-work mining, TCP peer-to-peer nodes and both CLI and REST interfaces.",
+    "preview_image": "/go-blockchain/preview.png",
+    "git": "https://github.com/arabbitplays/Go-Blockchain",
+    "tags": "Go, Blockchain, P2P",
+    "ai_usage": "write",
+    "tldr": [
+        "UTXO chain persisted in BoltDB",
+        "ECDSA wallets with Base58 addresses",
+        "Full and miner nodes over TCP",
+        "Interactive CLI and JSON REST API"
+    ],
+    "description": "Go-Blockchain is a small blockchain and cryptocurrency prototype written in Go. It started from a tutorial (https://jeiwan.net/posts/building-blockchain-in-go-part-1/) and was extended into a peer-to-peer network with local wallets, block and transaction propagation, and two node types.\n\nThe chain uses a UTXO model and stores blocks in BoltDB. Transactions and blocks are verified through proof-of-work, Merkle trees and UTXO accounting. Wallets are built from ECDSA key pairs and Base58-style addresses. A node can run as a full node that syncs and validates chain data, or as a miner that additionally runs a mining worker against a configured reward address.\n\nNetworking uses TCP for version handshakes, inventory sync and block/transaction exchange. Each node exposes either an interactive CLI console or a JSON REST API.\n\nKnown limitations: sidechains and reorganisations are not handled correctly, transactions within a block cannot depend on each other, Merkle trees exist without SPV support, and peers share all known addresses, which keeps the network a complete graph.",
+    "technologies": [
+        "Go",
+        "BoltDB",
+        "net/tcp",
+        "REST"
+    ],
+    "images": []
+}

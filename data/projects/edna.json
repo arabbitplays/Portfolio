@@ -1,24 +1,25 @@
 {
     "slug": "edna",
     "title": "Edna Engine",
-    "short_description": "This is Vulkan-based rendering engine that renders images fully with GPU-accelerated raytracing. It is based on the pbrt-renderer and implements a microfacet-BRDF, several variance reduction techniques and basic editor funtionality. If was used to write my masters thesis with the topic 'Multi-level Monte Carlo for Rendering Participating Media'.",
-    "preview_image": "/raytracing/preview.png",
-    "git": "https://github.com/arabbitplays/Vulkan-Raytracing",
+    "short_description": "A C++ and Vulkan rendering engine and sandbox for hardware raytracing and compute-based rendering experiments. It was used for my master thesis with the topic 'Multi-level Monte Carlo for Rendering Participating Media'.",
+    "preview_image": "/edna/preview.png",
+    "git": "https://github.com/arabbitplays/Edna-Engine",
     "tags": "C++, Vulkan, Rendering",
-    "ai_usage": "read",
+    "ai_usage": "write",
     "tldr": [
-        "GPU-accelerated raytracing",
-        "microfacet-BSDF shading",
-        "Importance Sampling + Russian Roulette"
+        "Vulkan 1.3 hardware raytracing",
+        "YAML-defined scenes and renderer stack",
+        "Reference, benchmark and compute modes",
+        "ImGui controls and runtime inspection"
     ],
-    "description": "TODO\nLorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.",
+    "description": "Edna Engine is a C++20 and Vulkan 1.3 rendering engine and experiment sandbox. It loads YAML-defined scenes and configuration files, builds a modular renderer stack and exposes runtime controls through an ImGui interface.\n\nThe renderer supports hardware raytracing pipelines alongside compute-based renderer experiments, ranging from automatic Mandelbrot and Mandelbulb visualizations to self-evolving 2D cellular autotomata. CLI run modes cover offline rendering, reference rendering, benchmarking and compute-only runs that need no scene. The scene system describes the scene graph, cameras, lights, materials, meshes and other user defined components, while shaders are compiled from GLSL to SPIR-V as part of the Meson build.\n\nThe engine was used to produce figures for my master's thesis, \"Multi-level Monte Carlo for Rendering Participating Media\" during which it also supported full volumetric path tracing with higher-order similarity relations and multiple multi-level Monte-Carlo estimators.",
     "technologies": [
-        "C++",
-        "Vulkan"
+        "C++20",
+        "Vulkan",
+        "ImGui"
     ],
-    "images": [ 
-        "/raytracing/envmap.png",
-        "/raytracing/envmap.png",
-        "/raytracing/envmap.png"
+    "images": [
+        "/edna/cornell-box.png",
+        "/edna/envmap.png"
     ]
 }

@@ -1,0 +1,20 @@
+{
+    "slug": "schwarz-rot-gelb",
+    "title": "Schwarz Rot Gelb",
+    "short_description": "A mobile Unity adaptation of the card game Schwarz Rot Gelb, where players judge whether consecutive cards satisfy a strict colour-and-word compatibility rule.",
+    "preview_image": "/schwarz-rot-gelb/preview.png",
+    "git": "https://github.com/arabbitplays/Unity-SchwarzRotGelb",
+    "tags": "Unity, C#, Mobile",
+    "ai_usage": "none",
+    "tldr": [
+        "Two-card colour and word matching rule",
+        "Simple and addicting high-score single-player game loop",
+        "Animated card draw and fire effects"
+    ],
+    "description": "Schwarz Rot Gelb is a mobile Unity adaptation of the card game of the same name. Each card shows a colour word repeated one to five times, printed in one of five colours, and the player must decide whether the current card is compatible with the previous one.\n\nA pair is valid only when the word count, the written word and the ink colour all differ, and neither card's written word matches the other's ink colour or vice versa. Accepting a compatible card or rejecting an incompatible one increases the score; a wrong call resets it. In contrast to the original, this is a single-player game with the goal of achieving a high-score of consecutive true descicions.\n\nThe project is a simple but polished Unity game, with easing-based card movement, a draw animation and a fire animation that starts when the score passes a configurable hype threshold. The UI is also minimal but effective, showing the current score and the best score for the session.",
+    "technologies": [
+        "Unity",
+        "C#"
+    ],
+    "images": []
+}
