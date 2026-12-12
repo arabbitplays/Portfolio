@@ -16,20 +16,6 @@ export default async function ResumePage() {
     return (
         <main className="min-h-screen bg-background px-4 py-6 font-mono text-foreground sm:px-6 lg:px-8">
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-black/30 px-3 py-2 text-[11px]">
-                    <div className="flex min-w-0 items-center gap-2">
-                        <span className={`text-sm ${accent.text}`} aria-hidden>▌</span>
-                        <span className="text-muted">~/</span>
-                        <span className="truncate text-foreground">resume</span>
-                        <span className={accent.text} aria-hidden>_</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-muted">
-                        <span><span className={accent.text}>{count(entries.length)}</span> entries</span>
-                        <span className="text-white/15" aria-hidden>|</span>
-                        <span>newest first</span>
-                    </div>
-                </div>
-
                 <TuiPanel
                     id="resume"
                     title="resume"

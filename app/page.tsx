@@ -41,6 +41,35 @@ function EntryLink({ href, id, title, meta, accent, children, action }: EntryLin
     )
 }
 
+type ContactLinkProps = {
+    href: string
+    label: string
+    value: string
+    hint: string
+}
+
+function ContactLink({ href, label, value, hint }: ContactLinkProps) {
+    const external = href.startsWith("http")
+
+    return (
+        <a
+            href={href}
+            title={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noreferrer" : undefined}
+            className="group flex min-w-0 items-center justify-between gap-3 border border-white/10 bg-black/20 px-3 py-2 transition-colors hover:border-white/25 hover:bg-white/5"
+        >
+            <span className="flex min-w-0 flex-col">
+                <span className="text-[10px] uppercase tracking-[0.2em] text-muted">{label}</span>
+                <span className="truncate text-sm text-foreground transition-colors group-hover:text-white">
+                    {value}
+                </span>
+            </span>
+            <TuiKey>{hint}</TuiKey>
+        </a>
+    )
+}
+
 export default async function Home() {
     const projects = await getProjects()
     const resumeEntries = await getResumeEntries()
@@ -111,6 +140,33 @@ export default async function Home() {
                         Experience, education and selected roles, chronological.
                     </EntryLink>
                 </div>
+
+                <TuiPanel
+                    id="contact"
+                    title="contact"
+                    meta=""
+                    accent={getAccentAt(3)}
+                    bodyClassName="grid gap-3 p-4 sm:p-5 lg:grid-cols-3"
+                >
+                    <ContactLink
+                        href="mailto:osterjakob@gmail.com"
+                        label="email"
+                        value="osterjakob@gmail.com"
+                        hint="@"
+                    />
+                    <ContactLink
+                        href="https://github.com/arabbitplays"
+                        label="github"
+                        value="arabbitplays"
+                        hint="↗"
+                    />
+                    <ContactLink
+                        href="https://www.linkedin.com/in/jakob-ostermann-223b94368/"
+                        label="linkedin"
+                        value="jakob-ostermann"
+                        hint="↗"
+                    />
+                </TuiPanel>
 
                 <footer className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-black/30 px-3 py-2 text-[11px] text-muted">
                     <a
