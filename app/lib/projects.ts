@@ -14,7 +14,7 @@ export type ProjectData = {
     title: string
     short_description: string
     preview_image: string
-    git: string
+    git?: string
     tags: string
     tldr: string[]
     description: string

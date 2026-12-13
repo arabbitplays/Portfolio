@@ -1,0 +1,24 @@
+{
+    "slug": "mlmc",
+    "title": "Multi-level Monte Carlo for Rendering Participating Media",
+    "short_description": "A master's thesis on multi-level Monte Carlo estimators for volumetric path tracing, using physically motivated coarse approximations instead of a discretization hierarchy. Master's thesis at KIT.",
+    "preview_image": "/mlmc/evaluation-cloud.png",
+    "tags": "C++, Vulkan, Rendering",
+    "ai_usage": "read",
+    "tldr": [
+        "Two-level MLMC built on physical coarse approximations",
+        "Path truncation, homogenization and similarity estimators",
+        "Adaptive per-pixel difference sampling"
+    ],
+    "description": "Multi-level Monte Carlo for Rendering Participating Media is my master's thesis at KIT, written between March and September 2026. Unbiased volumetric path tracing is expensive in highly scattering media, while biased approximations such as diffusion or path length truncation are cheaper but introduce systematic error. The thesis investigates whether multi-level Monte Carlo can combine the two without discretizing the medium.\n\nThree families of biased coarse estimators are developed: path length truncation, homogenization of heterogeneous media and higher-order similarity relations. Each is paired with a correlation strategy that couples it to an unbiased fine estimator, including resampling, shared paths and a skip-deterministic scheme for the similarity variants. On top of the two-level estimators, an adaptive difference sampling scheme concentrates correction samples on pixels whose error has not yet converged.\n\nAll estimators are implemented in one shared GPU path tracer built on my own Vulkan hardware ray tracing engine, with delta and ratio tracking, next-event estimation and half-precision 3D textures. The offline similarity-relation solver is written in Python and uses Gurobi, while file-based YAML configurations drive the benchmarks. The evaluation uses three cumulus cloud scenes and shows that the approximations reduce cost significantly and that the MLMC estimators remain unbiased. In equal-time comparisons, however, the difference samples are still too expensive for the estimators to beat a plain next-event estimation baseline, while adaptive sampling provides a consistent wall-clock improvement.",
+    "technologies": [
+        "C++",
+        "Vulkan",
+        "GLSL",
+        "Python"
+    ],
+    "images": [
+        "/mlmc/smoke.png",
+        "/mlmc/similarity-relation-error.png"
+    ]
+}

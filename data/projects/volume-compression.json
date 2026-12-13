@@ -1,0 +1,25 @@
+{
+    "slug": "volume-compression",
+    "title": "Combined Scalar and Segmented Volume Compression",
+    "short_description": "A lossy, wavelet-based compression system for scalar volumetric data that reuses an existing segmentation volume to decide where wavelet coefficients can be computed. Bachelor's thesis at KIT.",
+    "preview_image": "/volume-compression/mouse-brain-volume.png",
+    "tags": "C++, OpenMP, Compression",
+    "ai_usage": "none",
+    "tldr": [
+        "Wavelet-based lossy compression for scalar volume data",
+        "Reuses a segmented volume to predict correlated coefficient regions",
+        "Non-uniform quantization combined with zerotrees",
+        "Decompression to arbitrary levels of detail for real-time rendering"
+    ],
+    "description": "Combined Scalar and Segmented Volume Compression is my bachelor's thesis at the Institute for Visualization and Data Analysis at KIT, written between April and August 2024. It builds on an existing compression system for segmented volumes (CSGV) and extends it with a lossy codec for the corresponding grayscale scalar data.\n\nThe codec computes the approximation and detail coefficients of a discrete wavelet transform predominantly inside regions that share the same label in the segmented volume. This relies on the assumption that voxels with the same label also have similar grayscale values. Quantization and zerotrees are layered on top to improve the compression ratio while keeping the introduced error low. The resulting stream supports decompression to arbitrary levels of detail with a lightweight decoder that is intended for real-time GPU rendering.\n\nThe implementation is written in C++ and parallelizes brick processing with OpenMP. It was evaluated on mouse cortex, aircraft CT, human atlas and C. elegans datasets using RMSE, PSNR, SSIM and FLIP. Compared to a classical wavelet transform, the segmentation-aware variant achieved a slightly better base compression ratio but generally did not improve the error metrics enough to justify its extra memory and runtime cost. The thesis closes with possible optimizations such as k-means bucket centroids, rANS entropy coding and a GPU implementation integrated into a volume renderer.",
+    "technologies": [
+        "C++",
+        "OpenMP",
+        "Python"
+    ],
+    "images": [
+        "/volume-compression/airplane-volume.png",
+        "/volume-compression/reconstruction.png",
+        "/volume-compression/lod-comparison.png"
+    ]
+}

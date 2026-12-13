@@ -66,14 +66,18 @@ export function ProjectPreview({ project, accent }: PreviewProps) {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-3 text-[11px]">
-                        <a
-                            href={project.git}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-muted transition-colors hover:text-foreground"
-                        >
-                            ↗ github
-                        </a>
+                        {project.git ? (
+                            <a
+                                href={project.git}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-muted transition-colors hover:text-foreground"
+                            >
+                                ↗ github
+                            </a>
+                        ) : (
+                            <span className="text-white/20">—</span>
+                        )}
                         <Link href={href} className="inline-flex items-center gap-2 text-foreground transition-colors hover:text-white">
                             <span>enter project</span>
                             <TuiKey>→</TuiKey>

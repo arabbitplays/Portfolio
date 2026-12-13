@@ -47,7 +47,7 @@ export default async function ProjectPage({
     const projectIndex = projects.findIndex((item) => item.slug === project.slug)
     const accent = getAccentAt(Math.max(projectIndex, 0))
     const tags = project.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
-    const repo = project.git.replace(/^https?:\/\//, "")
+    const repo = project.git?.replace(/^https?:\/\//, "")
     const images = [project.preview_image, ...project.images]
 
     return (
@@ -147,16 +147,18 @@ export default async function ProjectPage({
                                 <SpecRow label="ai usage">
                                     <AiUsageBadge value={project.ai_usage} />
                                 </SpecRow>
-                                <SpecRow label="source">
-                                    <a
-                                        href={project.git}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className={`break-all transition-colors hover:text-white ${accent.text}`}
-                                    >
-                                        {repo}
-                                    </a>
-                                </SpecRow>
+                                {project.git && repo ? (
+                                    <SpecRow label="source">
+                                        <a
+                                            href={project.git}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className={`break-all transition-colors hover:text-white ${accent.text}`}
+                                        >
+                                            {repo}
+                                        </a>
+                                    </SpecRow>
+                                ) : null}
                             </dl>
                         </TuiPanel>
                     </aside>
@@ -204,15 +206,17 @@ export default async function ProjectPage({
                             <TuiKey>←</TuiKey>
                             <span>all projects</span>
                         </Link>
-                        <a
-                            href={project.git}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
-                        >
-                            <TuiKey>↗</TuiKey>
-                            <span>repository</span>
-                        </a>
+                        {project.git ? (
+                            <a
+                                href={project.git}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+                            >
+                                <TuiKey>↗</TuiKey>
+                                <span>repository</span>
+                            </a>
+                        ) : null}
                     </div>
                     <span className="text-white/30">{project.slug} / eof</span>
                 </footer>
