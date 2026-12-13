@@ -1,0 +1,22 @@
+{
+    "slug": "gaze-into-fate",
+    "title": "Gaze Into Fate",
+    "short_description": "A meditative, story-driven puzzle game about war, fate and choice, developed with IKOUYO for Steam and the Play Store.",
+    "preview_image": "/gaze-into-fate/fire.png",
+    "tags": "Unity, C#, Steam",
+    "ai_usage": "none",
+    "tldr": [
+        "Story-driven puzzle game with 50+ puzzles and hand-drawn visuals",
+        "Unity developer on a small interdisciplinary team",
+        "Released free-to-play on Steam in November 2022"
+    ],
+    "description": "Gaze Into Fate is a meditative, story-driven puzzle game set in a primeval world scarred by an endless cycle of war. You play as Tiiyao, a shaman and tribal leader who communicates with their ancestors and searches for answers about war, fate and choice.\n\nThe game features more than 50 puzzles, a fully voiced story of roughly 60 minutes, a coherent soundtrack and sound design, and a mystical, primal world. It was developed by the Rostock-based studio IKOUYO and published by IKOU GmbH. The free-to-play release shipped on Steam on 29 November 2022 and was also released for the Play Store. It was the team's first game.\n\nI worked as the Unity developer on the project, programming the game in C# for Steam and the Play Store alongside a small team of artists, writers, designers and sound designers.",
+    "technologies": [
+        "Unity",
+        "C#"
+    ],
+    "images": [
+        "/gaze-into-fate/stars.jpg",
+        "/gaze-into-fate/cave.jpg"
+    ]
+}
