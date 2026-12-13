@@ -2,7 +2,7 @@
     "slug": "schwarz-rot-gelb",
     "title": "Schwarz Rot Gelb",
     "short_description": "A mobile Unity adaptation of the card game Schwarz Rot Gelb, where players judge whether consecutive cards satisfy a strict colour-and-word compatibility rule.",
-    "preview_image": "/schwarz-rot-gelb/preview.png",
+    "preview_image": "/schwarz-rot-gelb/fire.png",
     "git": "https://github.com/arabbitplays/Unity-SchwarzRotGelb",
     "tags": "Unity, C#, Mobile",
     "ai_usage": "none",

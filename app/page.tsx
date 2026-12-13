@@ -90,8 +90,8 @@ export default async function Home() {
                                 </h1>
                             </div>
                             <p className="max-w-2xl text-sm leading-relaxed text-muted">
-                                I love to build low-level software and distributed systems. This site collects the
-                                projects I have worked on, from my scientific work to software engineering jobs and my various pet projects.
+                                I build low-level software and distributed systems. This site collects my scientific
+                                work, engineering projects and pet projects.
                             </p>
                         </div>
 
@@ -126,7 +126,7 @@ export default async function Home() {
                         accent={greenAccent}
                         action="browse projects"
                     >
-                        Pet project, scientific work, and more...
+                        Scientific work, engineering projects and experiments.
                     </EntryLink>
 
                     <EntryLink
@@ -137,7 +137,7 @@ export default async function Home() {
                         accent={redAccent}
                         action="open resume"
                     >
-                        Experience, education and selected roles, chronological.
+                        Education, research and engineering experience.
                     </EntryLink>
                 </div>
 
